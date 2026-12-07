@@ -171,3 +171,31 @@ curl http://127.0.0.1:18200/health
 ## License
 
 [MIT](LICENSE) © 2025 Whale-Dolphin
+
+
+## Hermetic regression tests
+
+The repository contains an offline, no-upstream unit test suite for reasoning-field
+translation, tool-call guards, SSE event parsing, hop-by-hop header filtering
+and upstream URL assembly.
+
+With an environment that already contains an **independently verified,
+hash-locked** installation of the runtime dependency (`aiohttp`), run:
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+The suite does not open a listener, send a network request, or require a live
+DeepSeek token. It rejects an empty or missing regression inventory; the test
+runner must record actual collected test cases, terminal exit status, exact
+Git SHA, offline image and cleanup evidence.
+
+**SavioCluster CI enrollment:** these tests are a candidate test gate only.
+The current unpinned `aiohttp>=3.9.0` requirement is not an offline dependency
+lock or permission to use a generic image. Before enabling
+`clustermcp/saviocluster-ci`, approve a hash-pinned Python/aiohttp image,
+embed an immutable command recipe in the trusted image, verify service and
+status provenance, and enroll this repository's numeric GitHub identity.
+GitHub Actions are not the execution backend. CI must be launched only by the
+approved ClusterMCP route after capacity and policy acceptance.
